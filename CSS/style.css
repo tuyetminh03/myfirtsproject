@@ -1,0 +1,130 @@
+/* Thiết lập chung */
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+    background-color: #f4f1ea;
+    padding: 10px;
+    height: 100vh;
+}
+
+.grid-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 10px;
+}
+
+/* Ẩn các nút radio điều hướng */
+input[type="radio"] { display: none; }
+
+/* Ô A: Header */
+.header-a {
+    background-color: #5d4037;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+    border-radius: 4px;
+    border: 2px solid #3e2723;
+}
+
+/* Thân trang giữa */
+.main-body {
+    display: flex;
+    flex: 1;
+    gap: 10px;
+    min-height: 0;
+}
+
+/* Ô B: Menu */
+.menu-b {
+    width: 250px;
+    background: #fff;
+    padding: 15px;
+    border: 1px solid #d7ccc8;
+}
+
+.menu-b h3 {
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    color: #5d4037;
+    border-bottom: 2px solid #8d6e63;
+}
+
+.nav-label {
+    display: block;
+    padding: 12px;
+    margin-bottom: 8px;
+    background: #efebe9;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.nav-label:hover { background: #d7ccc8; }
+
+/* Ô C: Nội dung */
+.content-c {
+    flex: 1;
+    background: #fff;
+    padding: 25px;
+    border: 1px solid #d7ccc8;
+    overflow-y: auto;
+}
+
+.art-section { display: none; } /* Mặc định ẩn hết */
+
+.art-section h2 { color: #5d4037; margin-bottom: 15px; }
+
+.art-section img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin: 15px 0;
+}
+
+.video-container {
+    background: #fafafa;
+    padding: 15px;
+    border: 1px solid #eee;
+    margin-top: 20px;
+}
+
+/* Ô D: Footer */
+.footer-d {
+    background: #3e2723;
+    color: #efebe9;
+    padding: 15px;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+.student-box {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+/* --- LOGIC ĐỔI MÀU MENU & HIỂN THỊ (CSS ONLY) --- */
+
+/* Khi radio nào được chọn, đổi màu label tương ứng */
+#type-oil:checked ~ .main-body .menu-b label[for="type-oil"],
+#type-ink:checked ~ .main-body .menu-b label[for="type-ink"],
+#type-silk:checked ~ .main-body .menu-b label[for="type-silk"],
+#type-dongho:checked ~ .main-body .menu-b label[for="type-dongho"] {
+    background-color: #8d6e63;
+    color: white;
+    font-weight: bold;
+}
+
+/* Khi radio nào được chọn, hiển thị section tương ứng */
+#type-oil:checked ~ .main-body .content-c .section-oil,
+#type-ink:checked ~ .main-body .content-c .section-ink,
+#type-silk:checked ~ .main-body .content-c .section-silk,
+#type-dongho:checked ~ .main-body .content-c .section-dongho {
+    display: block;
+}
